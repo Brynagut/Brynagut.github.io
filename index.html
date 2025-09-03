@@ -340,7 +340,7 @@
                 <a href="media/CV_Harald_B_-2.pdf" download><i class="fas fa-file-pdf" aria-hidden="true"></i> <span>CV</span></a>
             </li>
             <li class="list-group-item">
-                <a href="https://www.framtidsfylket.no/artikler/harald" download><i class="fas fa-newspaper" aria-hidden="true"></i> <span>Article</span></a>
+                <a href="https://www.framtidsfylket.no/artikler/harald" target="_blank" rel="noopener noreferrer"><i class="fas fa-newspaper" aria-hidden="true"></i> <span>Article</span></a>
             </li>                      
         </ul>
     </div>
@@ -363,7 +363,7 @@
                 <span class="skill-name">Problem solving</span>
                 </div>
                 <div class="skill-Project-management">
-                <span class="skill-name">Prosject management</span>
+                <span class="skill-name">Project management</span>
                 </div>
                 <div class="skill-Software-development">
                     <span class="skill-name">Software development</span>
@@ -395,11 +395,11 @@
                     <li><b>Resources:</b></li><li>PostgeSQL,</li><li>TIA Portal,</li><li>.NET,</li><li>E3,</li><li>HMI,</li><li>Github,</li><li>Azure Devops,</li><li>HMI,</li><li>ROS,</li>
                 </ul>
                 <ul class="bullet-points">
-                    </li><li>Photoshop,</li><li>Blender,</li><li>Visual studio,</li><li>Code VS,</li><li>Excel,</li><li>Netsuite,</li><li>Monday,</li><li>Arena Solutions,</li>
+                    <li>Photoshop,</li><li>Blender,</li><li>Visual studio,</li><li>Code VS,</li><li>Excel,</li><li>Netsuite,</li><li>Monday,</li><li>Arena Solutions,</li>
                 </ul>
                 <ul class="bullet-points">
-                </li><li>windows OS,</li><li>Mac OS,</li></li><li>Linux OS, Debian, Ubuntu</li>
-            </ul>
+                    <li>Windows OS,</li><li>Mac OS,</li><li>Linux OS, Debian, Ubuntu</li>
+                </ul>
             </div>
 
         <!-- Resume Information -->
@@ -481,7 +481,7 @@
 
                 <h4><b>Thesis:</b></h4>
                 <ul>
-                    <li><b>Agrecultural robotic system:</b> Utilizing industrial robotic arm with a 3D-camera to execute a method of spraying pestocide over detected trees and plants</li>
+                    <li><b>Agricultural robotic system:</b> Utilizing industrial robotic arm with a 3D-camera to execute a method of spraying pesticide over detected trees and plants</li>
                 </ul>
                 
 
@@ -643,6 +643,14 @@
                 modalImg.src = this.src;
                 modalVid.style.display = "none";
                 modalImg.style.display = "block";
+                modal.style.display = "block";
+            });
+
+            // Handle clicks on carousel videos
+            $('.carousel video').click(function(){
+                modalVid.src = this.querySelector('source').src;
+                modalImg.style.display = "none";
+                modalVid.style.display = "block";
                 modal.style.display = "block";
             });
 
