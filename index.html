@@ -395,10 +395,10 @@
                     <li><b>Resources:</b></li><li>PostgeSQL,</li><li>TIA Portal,</li><li>.NET,</li><li>E3,</li><li>HMI,</li><li>Github,</li><li>Azure Devops,</li><li>HMI,</li><li>ROS,</li>
                 </ul>
                 <ul class="bullet-points">
-                    </li><li>Photoshop,</li><li>Blender,</li><li>Visual studio,</li><li>Code VS,</li><li>Excel,</li><li>Netsuite,</li><li>Monday,</li><li>Arena Solutions,</li>
+                    <li>Photoshop,</li><li>Blender,</li><li>Visual studio,</li><li>Code VS,</li><li>Excel,</li><li>Netsuite,</li><li>Monday,</li><li>Arena Solutions</li>
                 </ul>
                 <ul class="bullet-points">
-                </li><li>windows OS,</li><li>Mac OS,</li></li><li>Linux OS, Debian, Ubuntu</li>
+                <li>Windows OS,</li><li>Mac OS,</li><li>Linux OS, Debian, Ubuntu</li>
             </ul>
             </div>
 
@@ -624,6 +624,7 @@
 
     <script>
         $(document).ready(function(){
+            // Initialize carousel
             $('.carousel').slick({
                 slidesToShow: 3,
                 slidesToScroll: 1,
@@ -631,30 +632,47 @@
                 autoplaySpeed: 2000,
             });
 
-            // Get the modal
-            var modal = document.getElementById("mediaModal");
-
-            // Get the image and video elements inside the modal
+            // Cache modal elements for better performance
+            var $modal = $('#mediaModal');
+            var modal = $modal[0];
             var modalImg = document.getElementById("img01");
             var modalVid = document.getElementById("vid01");
+            var $closeBtn = $('.close').first();
 
-            // Handle clicks on carousel images
-            $('.carousel img').click(function(){
+            // Handle clicks on carousel images - use event delegation for better performance
+            $(document).on('click', '.carousel img', function(){
                 modalImg.src = this.src;
                 modalVid.style.display = "none";
                 modalImg.style.display = "block";
                 modal.style.display = "block";
             });
 
+            // Handle clicks on carousel videos - use event delegation for better performance
+            $(document).on('click', '.carousel video', function(){
+                var source = this.querySelector('source');
+                if (source) {
+                    modalVid.src = source.src;
+                    modalImg.style.display = "none";
+                    modalVid.style.display = "block";
+                    modal.style.display = "block";
+                }
+            });
 
-            // Get the <span> element that closes the modal
-            var span = document.getElementsByClassName("close")[0];
+            // Close modal handler with proper video cleanup
+            $closeBtn.on('click', function() { 
+                modal.style.display = "none";
+                modalVid.pause(); // Pause the video
+                modalVid.src = ""; // Clear video source to stop loading
+            });
 
-            // When the user clicks on <span> (x), close the modal
-            span.onclick = function() { 
-            modal.style.display = "none";
-            modalVid.pause(); // Pause the video
-            }
+            // Close modal when clicking outside of it
+            $modal.on('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = "none";
+                    modalVid.pause();
+                    modalVid.src = "";
+                }
+            });
 
         });
     </script>
